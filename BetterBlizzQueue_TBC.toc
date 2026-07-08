@@ -1,4 +1,4 @@
-## Interface: 20505, 20504
+## Interface: 20506, 20505
 ## Title: Better|cff00c0ffBlizz|rQueue
 ## Author: Bodify
 ## Version: 1.1.1

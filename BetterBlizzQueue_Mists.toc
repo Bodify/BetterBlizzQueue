@@ -1,7 +1,7 @@
 ## Interface: 50504
 ## Title: Better|cff00c0ffBlizz|rQueue
 ## Author: Bodify
-## Version: 1.1.1
+## Version: 1.1.2
 ## Notes: Shows a timer for your PvP/PvE Queue Pop
 ## SavedVariables: BetterBlizzQueueDB
 ## IconAtlas: gmchat-icon-blizz

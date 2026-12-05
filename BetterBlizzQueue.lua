@@ -235,12 +235,38 @@ C_Timer.After(2, function()
     end
 end)
 
+local function GuardLeaveQueueButton()
+    local leaveButton = PVPReadyDialog.leaveButton
+    if leaveButton.bbLeaveGuard then return end
+    leaveButton.bbLeaveGuard = true
+    local guard = CreateFrame("Button", nil, leaveButton)
+    local timer
+    local function Rearm()
+        if timer then timer:Cancel() end
+        leaveButton:SetText(LEAVE_QUEUE)
+        guard:Show()
+    end
+    guard:SetAllPoints()
+    guard:SetFrameLevel(leaveButton:GetFrameLevel() + 2)
+    guard:SetScript("OnEnter", function() leaveButton:LockHighlight() end)
+    guard:SetScript("OnLeave", function() leaveButton:UnlockHighlight() end)
+    guard:SetScript("OnClick", function()
+        guard:Hide()
+        leaveButton:UnlockHighlight()
+        leaveButton:SetText("Confirm?")
+        PlaySound(SOUNDKIT.IG_MAINMENU_OPEN)
+        timer = C_Timer.NewTimer(2.5, Rearm)
+    end)
+    PVPReadyDialog:HookScript("OnHide", Rearm)
+end
+
 if PVPReadyDialog_Display then
     hooksecurefunc("PVPReadyDialog_Display", function(_, i)
         bgId = i
         StartUpdateFrame()
         SetExpiresText(GetBattlefieldPortExpiration(bgId), PVPReadyDialog, true)
     end)
+    GuardLeaveQueueButton()
 end
 
 local function HideOtherTimers()
